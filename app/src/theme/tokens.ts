@@ -53,6 +53,7 @@ export const fonts = {
 } as const;
 
 export type TextVariant =
+  | 'heroTitle'
   | 'title'
   | 'screenTitle'
   | 'cardTitle'
@@ -81,6 +82,7 @@ const tabular: Array<'tabular-nums'> = ['tabular-nums'];
  * 수치는 모두 같은 폭의 숫자(tabular)를 쓴다.
  */
 export const typeScale: Record<TextVariant, TypeStyle> = {
+  heroTitle: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 34, letterSpacing: -0.8 },
   title: { fontFamily: fonts.semibold, fontSize: 28, lineHeight: 34, letterSpacing: -0.6 },
   screenTitle: { fontFamily: fonts.semibold, fontSize: 26, lineHeight: 32, letterSpacing: -0.5 },
   cardTitle: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 18, letterSpacing: -0.1 },

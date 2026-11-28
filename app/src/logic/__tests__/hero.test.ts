@@ -1,15 +1,19 @@
 import {
   angleToMoveIndex,
+  blendAngle,
+  blendAt,
   decayVelocity,
   fractionToMoveIndex,
   isTap,
   MAX_ANGLE,
   motionFraction,
+  moveBlend,
   moveIndexToAngle,
   MOVE_FRAMES,
   normalizeYaw,
   shortestYawDelta,
   TURN_FRAMES,
+  turnBlend,
   turnIndexFromYaw,
   wrapIndex,
   yawFromDrag,
@@ -161,5 +165,62 @@ describe('관성', () => {
 
   test('1초 뒤에는 거의 멈춘다', () => {
     expect(Math.abs(decayVelocity(1, 1000))).toBeLessThan(0.05);
+  });
+});
+
+describe('사진 사이 겹치기', () => {
+  test('겹치지 않는 설정(levels 1)이면 가장 가까운 한 장만', () => {
+    expect(blendAt(2.4, 16, 1, true)).toEqual({ a: 2, b: 2, w: 0 });
+    expect(blendAt(2.6, 16, 1, true)).toEqual({ a: 3, b: 3, w: 0 });
+    expect(blendAt(15.6, 16, 1, true)).toEqual({ a: 0, b: 0, w: 0 });
+  });
+
+  test('겹치는 설정(levels 4)이면 두 장과 1/4 단위의 진하기', () => {
+    expect(blendAt(5, 48, 4, true)).toEqual({ a: 5, b: 5, w: 0 });
+    expect(blendAt(5.5, 48, 4, true)).toEqual({ a: 5, b: 6, w: 0.5 });
+    expect(blendAt(5.26, 48, 4, true)).toEqual({ a: 5, b: 6, w: 0.25 });
+  });
+
+  test('한 바퀴의 끝에서 처음으로 이어진다', () => {
+    expect(blendAt(47.5, 48, 4, true)).toEqual({ a: 47, b: 0, w: 0.5 });
+    // 반올림해서 다음 사진에 도달하면 번호가 하나 올라가고 진하기는 0
+    expect(blendAt(47.9, 48, 4, true)).toEqual({ a: 0, b: 0, w: 0 });
+    expect(blendAt(-0.4, 48, 4, true).a).toBe(47);
+  });
+
+  test('끝이 이어지지 않는 묶음(움직임)은 마지막 사진에서 멈춘다', () => {
+    expect(blendAt(7, 8, 4, false)).toEqual({ a: 7, b: 7, w: 0 });
+    expect(blendAt(6.9, 8, 4, false)).toEqual({ a: 7, b: 7, w: 0 });
+    expect(blendAt(-1, 8, 4, false)).toEqual({ a: 0, b: 0, w: 0 });
+  });
+
+  test('돌리기: 지금 사진 수에서는 겹치지 않고 항상 올바른 범위', () => {
+    for (let y = -400; y <= 800; y += 3.7) {
+      const b = turnBlend(y);
+      expect(b.a).toBeGreaterThanOrEqual(0);
+      expect(b.a).toBeLessThan(TURN_FRAMES);
+      expect(b.b).toBeGreaterThanOrEqual(0);
+      expect(b.b).toBeLessThan(TURN_FRAMES);
+      expect(b.w).toBeGreaterThanOrEqual(0);
+      expect(b.w).toBeLessThan(1);
+    }
+    expect(turnBlend(0)).toEqual({ a: 0, b: 0, w: 0 });
+  });
+
+  test('움직임: 0°와 30°는 첫 사진과 마지막 사진', () => {
+    expect(moveBlend(0)).toEqual({ a: 0, b: 0, w: 0 });
+    expect(moveBlend(MAX_ANGLE)).toEqual({ a: MOVE_FRAMES - 1, b: MOVE_FRAMES - 1, w: 0 });
+    expect(moveBlend(NaN)).toEqual({ a: 0, b: 0, w: 0 });
+    expect(moveBlend(99)).toEqual({ a: MOVE_FRAMES - 1, b: MOVE_FRAMES - 1, w: 0 });
+  });
+
+  test('움직임: 겹침이 나타내는 각도가 실제 각도와 0.6° 안에서 맞고 줄지 않는다', () => {
+    let prev = -1;
+    for (let a = 0; a <= MAX_ANGLE; a += 0.25) {
+      const got = blendAngle(moveBlend(a));
+      expect(Math.abs(got - a)).toBeLessThanOrEqual(0.6);
+      expect(got).toBeGreaterThanOrEqual(prev - 1e-9);
+      prev = got;
+    }
   });
 });

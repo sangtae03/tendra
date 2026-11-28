@@ -13,6 +13,7 @@ import { MOVE_SOURCES } from '../components/heroFrames';
 import { Icon } from '../components/Icon';
 import { IconButton } from '../components/IconButton';
 import { IconChip } from '../components/IconChip';
+import { Logo } from '../components/Logo';
 import { formatClock } from '../logic/format';
 import { MAX_ANGLE } from '../logic/hero';
 import { levelLabel, motorLabel, text } from '../logic/messages';
@@ -77,30 +78,23 @@ export function HomeScreen({ onOpenSettings }: { onOpenSettings: () => void }) {
         contentContainerStyle={[styles.content, { paddingTop: insets.top + 16, paddingBottom: BAR_HEIGHT + 24 }]}
         showsVerticalScrollIndicator={false}
       >
-        {/* 위쪽: 기기 이름, 연결 상태, 오른쪽 동작 버튼 */}
+        {/* 위쪽: 로고와 기기 이름(가운데, 굵게), 그 아래 연결 상태. 장치 설정 버튼은 오른쪽 끝에 따로 둔다. */}
         <View style={styles.headerBlock}>
-          <View style={styles.header}>
-            <View style={styles.brand}>
-              <AppText variant="title" accessibilityRole="header" numberOfLines={1}>
-                {text.deviceName}
-              </AppText>
-            </View>
-            {kind === 'remote' ? (
-              connection.status === 'connected' ? (
-                <AppButton label="연결 해제" icon="plugs" variant="outline" compact onPress={() => void store.disconnect()} />
-              ) : (
-                <AppButton
-                  label="연결"
-                  icon="plugs-connected"
-                  variant="primary"
-                  compact
-                  loading={connection.status === 'connecting'}
-                  onPress={() => void store.reconnect()}
-                />
-              )
-            ) : (
+          <View style={styles.titleRow}>
+            <Logo size={34} />
+            <AppText
+              variant="heroTitle"
+              accessibilityRole="header"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}
+              style={styles.titleText}
+            >
+              {text.deviceName}
+            </AppText>
+            <View style={styles.titleSide}>
               <IconButton icon="sliders-horizontal" label="장치 설정" onPress={onOpenSettings} />
-            )}
+            </View>
           </View>
           <View style={styles.statusRow}>
             <Dot color={view.color} />
@@ -112,6 +106,22 @@ export function HomeScreen({ onOpenSettings }: { onOpenSettings: () => void }) {
               {kind === 'remote' && online ? ` · 응답 ${latencyLabel(connection.latencyMs)}` : ''}
             </AppText>
           </View>
+          {kind === 'remote' ? (
+            <View style={styles.connectRow}>
+              {connection.status === 'connected' ? (
+                <AppButton label="연결 해제" icon="plugs" variant="outline" compact onPress={() => void store.disconnect()} />
+              ) : (
+                <AppButton
+                  label="연결"
+                  icon="plugs-connected"
+                  variant="primary"
+                  compact
+                  loading={connection.status === 'connecting'}
+                  onPress={() => void store.reconnect()}
+                />
+              )}
+            </View>
+          ) : null}
         </View>
 
         {/* 3D 기기: 평소엔 실제 서보 각도를 따라 움직이고, 끌면 돌려 보고, 누르면 동작을 보여 준다 */}
@@ -303,9 +313,19 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   content: { paddingHorizontal: space.screen, gap: space.gap },
   headerBlock: { gap: 8, marginBottom: 4 },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
-  statusRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  // 로고와 이름을 화면 가운데에 두려고 양쪽에 같은 여백(설정 버튼 자리)을 준다.
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+    minHeight: 48,
+    paddingHorizontal: 60,
+  },
+  titleText: { flexShrink: 1 },
+  titleSide: { position: 'absolute', right: 0, top: 2 },
+  statusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  connectRow: { alignItems: 'center', marginTop: 4 },
   // 그림은 화면 폭 전체를 쓴다. 그림 배경이 앱 배경과 같은 색이라 가장자리가 보이지 않는다.
   hero: { marginHorizontal: -space.screen, marginVertical: -4 },
   statusCaption: { flexShrink: 1 },

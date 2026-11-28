@@ -22,7 +22,7 @@
 | `docs/AI_프롬프트_기록_DRAFT.md` | AI 활용 시 사용한 프롬프트 원문과 요약 (수업 보고서용 초안) |
 | `docs/ai-prompts/` | 위 기록의 부록: 개발 사양서 원문, 다크 테마 개발 프롬프트, 적용 프롬프트 목록 |
 | `docs/screenshots/` | 현재 앱 화면과 3D 사진 모음 |
-| `docs/design-before-after/` | 디자인 정리 전·후 화면 비교 이미지 |
+| `docs/design-before-after/` | v0.1.0 디자인 정리 전·후 화면 비교 이미지(홈 3D 그림이 들어가기 전 모습)와 3D 모형 시안 |
 | `tools/crop_frames.ps1` | Spline 캡처를 3D 사진으로 자르는 스크립트 |
 | `Tendra-v0.2.0.apk` | 폰에 바로 설치하는 안드로이드 앱 (저장소에는 들어 있지 않음. 아래 "APK" 참고) |
 

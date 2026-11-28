@@ -1,0 +1,27 @@
+# 의존성·빌드 산출물
+node_modules/
+.expo/
+dist/
+web-build/
+android/
+ios/
+*.apk
+*.aab
+
+# 파이썬
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+server/data/
+*.db
+*.sqlite
+
+# 로컬 설정·기타
+.claude/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

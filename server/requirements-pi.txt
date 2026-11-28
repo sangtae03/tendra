@@ -1,0 +1,4 @@
+-r requirements.txt
+# Raspberry Pi에서만 필요합니다. (Raspberry Pi OS Bookworm에는 gpiozero와 lgpio가 이미 들어 있습니다)
+gpiozero>=2.0
+lgpio>=0.2

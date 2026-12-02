@@ -1,0 +1,12 @@
+{
+  "name": "tendra-submission-tools",
+  "private": true,
+  "description": "발표 자료(PPT, 포스터, 시연 영상)를 만드는 스크립트",
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "pptxgenjs": "^4.0.1",
+    "puppeteer-core": "^25.19.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6"
+  }
+}

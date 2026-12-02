@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Tendra 포스터</title>
+<style>
+  @page { size: 594mm 841mm; margin: 0; }
+  :root { --bg:#0B0B0C; --card:#151517; --border:#27272C; --text:#F4F4F6; --sub:#8F99AB; --soft:#C9D0DC; --accent:#7B9AF8; --ok:#0D9F91; --red:#F2545B; --amber:#E5B567; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Pretendard','Malgun Gothic',sans-serif; }
+  body { width: 594mm; height: 841mm; padding: 20mm 24mm 16mm; display: flex; flex-direction: column; gap: 7mm; overflow: hidden; word-break: keep-all; }
+  .card { background: var(--card); border: 0.5mm solid var(--border); border-radius: 6mm; padding: 7mm 9mm; }
+  h2 { margin: 0 0 4mm; font-size: 34pt; font-weight: 800; letter-spacing: -1pt; display: flex; align-items: center; gap: 5mm; }
+  .num { flex: none; width: 13mm; height: 13mm; border-radius: 50%; background: var(--accent); color: var(--bg); font-size: 24pt; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  p, li { font-size: 21pt; line-height: 1.45; margin: 0; color: var(--soft); letter-spacing: -0.3pt; }
+  ul { margin: 0; padding: 0 0 0 9mm; } li { margin-bottom: 2mm; }
+  b, strong { color: var(--text); font-weight: 700; }
+  .row { display: grid; gap: 7mm; }
+  .small { font-size: 18pt; color: var(--sub); }
+
+  /* 머리 */
+  .head { display: flex; align-items: center; gap: 14mm; height: 96mm; }
+  .head img.logo { width: 78mm; height: 78mm; }
+  .head h1 { margin: 0; font-size: 140pt; font-weight: 800; letter-spacing: -6pt; line-height: 1; }
+  .head .sub { margin-top: 3mm; font-size: 38pt; font-weight: 500; color: var(--soft); letter-spacing: -1pt; }
+  .head .meta { margin-top: 3mm; font-size: 22pt; color: var(--sub); }
+  .chips { margin-left: auto; display: flex; flex-direction: column; gap: 5mm; align-items: flex-end; }
+  .chip { font-size: 20pt; color: var(--soft); border: 0.5mm solid var(--border); background: var(--card); border-radius: 4mm; padding: 3mm 8mm; }
+
+  /* 구성도 */
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .box { flex: 1; border: 0.5mm solid var(--border); border-radius: 5mm; background: #101012; padding: 4mm 6mm; }
+  .box h3 { margin: 0 0 1.5mm; font-size: 25pt; font-weight: 800; }
+  .box p { font-size: 18pt; line-height: 1.35; }
+  .box.hl { background: #1B1F2E; } .box.hl h3 { color: var(--accent); }
+  .arrow { flex: none; width: 14mm; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 36pt; font-weight: 800; }
+  .link { display: flex; align-items: center; gap: 8mm; margin-top: 4mm; }
+  .link .pill { font-size: 20pt; color: var(--ok); border: 0.5mm solid var(--ok); border-radius: 99mm; padding: 2mm 8mm; }
+
+  /* 폰 */
+  .phones { display: flex; gap: 7mm; align-items: flex-start; }
+  .phone { flex: 1; text-align: center; }
+  .phone .frame { background: #000; border: 0.8mm solid var(--border); border-radius: 8mm; padding: 2.2mm; }
+  .phone img { width: 100%; display: block; border-radius: 6mm; }
+  .phone span { display: block; margin-top: 3mm; font-size: 19pt; font-weight: 700; color: var(--text); }
+
+  .hero { display: block; width: 100%; border-radius: 4mm; background: #0B0B0C; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 4mm; }
+
+  /* 단계, 막대 */
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; }
+  .step { border: 0.5mm solid var(--border); border-radius: 4mm; background: #101012; text-align: center; padding: 3.5mm 3mm; }
+  .step b { display: block; font-size: 23pt; } .step i { display: block; font-style: normal; font-size: 17pt; color: var(--sub); margin-top: 1.5mm; }
+  .step.hl { background: #1B1F2E; } .step.hl b { color: var(--accent); }
+  .bar { display: flex; height: 17mm; margin-top: 4mm; border-radius: 3mm; overflow: hidden; border: 0.5mm solid var(--border); }
+  .bar div { display: flex; align-items: center; justify-content: center; font-size: 21pt; font-weight: 700; }
+  .scale { display: flex; justify-content: space-between; font-size: 16pt; color: var(--sub); margin-top: 2mm; }
+
+  /* 숫자 */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; }
+  .stat { text-align: center; border: 0.5mm solid var(--border); border-radius: 5mm; background: #101012; padding: 3mm 2mm; }
+  .stat b { display: block; font-size: 48pt; font-weight: 800; color: var(--accent); line-height: 1.1; }
+  .stat span { font-size: 17pt; color: var(--soft); }
+
+  .foot { display: flex; align-items: center; gap: 10mm; }
+  .foot img.qr { width: 46mm; height: 46mm; border-radius: 4mm; background: #fff; padding: 2.5mm; flex: none; }
+  .foot .t1 { font-size: 30pt; font-weight: 800; color: var(--accent); }
+  .warn { color: var(--amber); }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <img class="logo" src="../demo/logo.svg" alt="">
+  <div>
+    <h1>Tendra</h1>
+    <div class="sub">근전도로 움직이는 손목 보조 앱</div>
+    <div class="meta">Sang's Tendra · 대학 플랫폼 수업 프로젝트 · 근전도(EMG) × Raspberry Pi × 안드로이드 앱</div>
+  </div>
+  <div class="chips">
+    <span class="chip">React Native · Expo · TypeScript</span>
+    <span class="chip">Python · FastAPI · SQLite</span>
+    <span class="chip">WebSocket · REST · Wi-Fi</span>
+  </div>
+</div>
+
+<div class="row" style="grid-template-columns: 1.15fr 1fr;">
+  <div class="card">
+    <h2><span class="num">!</span>무엇을 만들었나</h2>
+    <p>한쪽 손목을 스스로 움직이기 어려운 <b>편마비 재활 사용자</b>를 가정했습니다. 움직일 수 있는 쪽 팔(측정 팔)의 <b>근전도(EMG)</b>를 읽어 반대쪽 <b>보조 손목의 서보모터</b>를 움직이고, 근육 활성도와 훈련 기록을 <b>안드로이드 앱</b>에서 실시간으로 봅니다.</p>
+    <p style="margin-top:4mm">센서 신호 → 모터 제어 → 모바일 모니터링 → DB 기록·조회를 <b>하나의 시스템</b>으로 묶었습니다.</p>
+  </div>
+  <div class="card">
+    <h2><span class="num">★</span>수업 주제 세 가지</h2>
+    <ul>
+      <li><b>생체신호 활용</b> — EMG 센서, ADC, 신호 처리, 서보 제어</li>
+      <li><b>모바일 플랫폼</b> — React Native 앱, 실시간 그래프, 데모 모드, APK</li>
+      <li><b>DB 구성·활용</b> — SQLite 두 테이블, 날짜별 조회, 7일 그래프</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">1</span>시스템 구성</h2>
+  <div class="flow">
+    <div class="box"><h3>표면 EMG 센서</h3><p>근육의 전기 신호를 전압으로 출력</p></div>
+    <div class="arrow">→</div>
+    <div class="box"><h3>ADC MCP3008</h3><p>아날로그를 디지털로, 초당 200회 읽기</p></div>
+    <div class="arrow">→</div>
+    <div class="box hl"><h3>Raspberry Pi</h3><p>Python · FastAPI · SQLite<br>신호 처리 · 모터 제어 · 기록</p></div>
+    <div class="arrow">→</div>
+    <div class="box"><h3>서보모터</h3><p>GPIO18, 0~30°<br>보조 손목을 움직임</p></div>
+  </div>
+  <div class="link">
+    <span class="pill">Wi-Fi ⇅ WebSocket 20Hz · REST</span>
+    <div class="box" style="flex:1"><h3>스마트폰 앱 · React Native</h3><p>홈(실시간 그래프, 3D 기기) · 기록(주간, 일별) · 설정(연결, EMG 보정, 데모 모드)</p></div>
+  </div>
+</div>
+
+<div class="row" style="grid-template-columns: 1.55fr 1fr;">
+  <div class="card">
+    <h2><span class="num">2</span>앱 화면</h2>
+    <div class="phones">
+      <div class="phone"><div class="frame"><img src="../../../submission/assets/p_home.png" alt=""></div><span>홈: 훈련 중</span></div>
+      <div class="phone"><div class="frame"><img src="../../../submission/assets/p_week.png" alt=""></div><span>기록: 주간 요약</span></div>
+      <div class="phone"><div class="frame"><img src="../../../submission/assets/p_settings.png" alt=""></div><span>설정: EMG 보정</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="num">3</span>3D 기기</h2>
+    <div class="two" style="margin-top:0"><img class="hero" src="../../../submission/assets/hero_front.png" alt=""><img class="hero" src="../../../submission/assets/hero_30.png" alt=""></div>
+    <p class="small" style="margin-top:2mm">서보 0°(왼쪽) → 30°(오른쪽)</p>
+    <ul style="margin-top:4mm">
+      <li>평소에는 실제 서보 각도를 따라 움직임</li>
+      <li>끌면 360° 회전, 누르면 동작 미리보기</li>
+      <li>그림만 움직이고 장치에는 명령을 보내지 않음</li>
+      <li>Spline로 만든 사진 24장(약 350KB), 앱에 3D 라이브러리 없음</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">4</span>신호가 모터 움직임이 되기까지</h2>
+  <div class="steps">
+    <div class="step"><b>읽기</b><i>ADC 200회/초</i></div>
+    <div class="step"><b>포락선</b><i>신호를 부드럽게</i></div>
+    <div class="step"><b>활성도</b><i>보정으로 0~100%</i></div>
+    <div class="step hl"><b>3단계 판정</b><i>히스테리시스</i></div>
+    <div class="step"><b>서보 각도</b><i>속도 제한 90°/s</i></div>
+  </div>
+  <div class="bar">
+    <div style="flex:25;background:#2A2D36;color:var(--sub)">휴식</div>
+    <div style="flex:35;background:#2B3A66;color:var(--accent)">약한 수축</div>
+    <div style="flex:40;background:#5A2327;color:var(--red)">강한 수축</div>
+  </div>
+  <div class="scale"><span>0</span><span style="margin-left:15%">25</span><span style="margin-left:19%">60</span><span style="margin-left:auto">100%</span></div>
+  <p style="margin-top:5mm">올라갈 때 25%, 60% 이상 → 내려올 때 15%, 50% 미만 (경계에서 떨림 방지). 서보 각도는 휴식 <b>0°</b>, 약한 수축 <b>30° × 보조강도 × 0.5</b>, 강한 수축 <b>30° × 보조강도</b>입니다.</p>
+</div>
+
+<div class="row" style="grid-template-columns: 1fr 1fr 1fr;">
+  <div class="card">
+    <h2><span class="num">5</span>기록 (SQLite)</h2>
+    <ul>
+      <li><b>TrainingSessions</b> 훈련 1회 = 1행</li>
+      <li><b>EMGSamples</b> 훈련 중 0.2초마다</li>
+      <li>실측·데모 DB 파일 분리</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2><span class="num">6</span>통신</h2>
+    <ul>
+      <li>서버 → 앱: 상태 초당 약 20회</li>
+      <li>앱 → 서버: ping 1초, 명령</li>
+      <li>보조 강도는 손을 뗄 때 한 번만 전송</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2><span class="num">7</span>안전</h2>
+    <ul>
+      <li>훈련 중 5초 무응답이면 모터 정지</li>
+      <li>센서 이상이면 휴식 위치로 정지</li>
+      <li>서보 0~30°, 속도 90°/s 제한</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">8</span>확인한 것</h2>
+  <div class="stats">
+    <div class="stat"><b>94</b><span>서버 자동 시험 통과</span></div>
+    <div class="stat"><b>163</b><span>앱 자동 시험 통과</span></div>
+    <div class="stat"><b>0</b><span>타입 검사 오류</span></div>
+    <div class="stat"><b>28MB</b><span>APK (arm64 폰용)</span></div>
+  </div>
+  <p style="margin-top:5mm">서버를 가상 센서로 띄워 앱과 연동하고 연결·보정·훈련·기록·강제 종료·자동 재연결을 확인했습니다. <span class="warn"><b style="color:var(--amber)">아직 못 한 것:</b> 실제 Raspberry Pi·센서·서보 연결, 폰에서 APK 실행.</span></p>
+</div>
+
+<div class="foot">
+  <img class="qr" src="../../../submission/assets/qr_github.png" alt="">
+  <div style="flex:1">
+    <div class="t1">github.com/sangtae03/tendra</div>
+    <p class="small" style="margin-top:3mm;font-size:20pt">소스코드, 실행·하드웨어 연결 안내서, 통신 사양, 3D 기기 제작법, AI 프롬프트 기록</p>
+    <p class="small" style="margin-top:2mm;font-size:18pt">개발·시험·문서는 AI(Claude Code)와 함께 작업했고 프롬프트 전문을 공개합니다. 3D 모형은 Spline로 제작했습니다. 글꼴 Pretendard(OFL), 아이콘 Phosphor(MIT). UI 참고: Behance Bionic Nova Prosthesis Management(이미지·이름·로고는 쓰지 않음).</p>
+  </div>
+  <div style="width:150mm"><p class="small" style="font-size:19pt;color:var(--amber)">수업용 프로토타입이며 의료 효과가 검증된 제품이 아닙니다. 시연은 사람에게 힘을 가하지 않는 모형 손목으로만 합니다.</p></div>
+</div>
+
+</body>
+</html>

@@ -25,3 +25,7 @@ server/data/
 *.log
 .DS_Store
 Thumbs.db
+
+# 제출용 결과물(PPT, 영상, 포스터)은 용량이 커서 올리지 않음. 만드는 스크립트는 tools/submission
+/submission/
+/tools/submission/demo/qr.png

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Tendra 시연</title>
+<style>
+  :root {
+    --bg: #0B0B0C; --card: #151517; --border: #27272C; --text: #F4F4F6; --sub: #8F99AB; --accent: #7B9AF8;
+    --ok: #0D9F91; --danger: #EF4444;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', 'Malgun Gothic', sans-serif; overflow: hidden; }
+  .top { position: absolute; left: 80px; top: 44px; display: flex; align-items: center; gap: 14px; }
+  .top img { width: 40px; height: 40px; }
+  .top b { font-size: 28px; font-weight: 700; letter-spacing: -0.4px; }
+  .top span { font-size: 22px; color: var(--sub); }
+  .count { position: absolute; right: 80px; top: 52px; font-size: 22px; color: var(--sub); font-variant-numeric: tabular-nums; }
+
+  /* 폰 */
+  .phone { position: absolute; left: 150px; top: 108px; width: 450px; height: 930px; border-radius: 48px;
+    border: 2px solid var(--border); background: #000; padding: 10px; }
+  .phone iframe { width: 430px; height: 910px; border: 0; border-radius: 38px; background: var(--bg); display: block; }
+
+  /* 설명 */
+  .panel { position: absolute; left: 720px; top: 230px; width: 1120px; }
+  .step { display: inline-block; font-size: 24px; font-weight: 600; color: var(--accent); letter-spacing: 0.5px;
+    border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 8px 22px; }
+  .title { margin: 28px 0 0; font-size: 72px; font-weight: 800; letter-spacing: -2px; line-height: 1.12; }
+  .body { margin: 34px 0 0; font-size: 38px; line-height: 1.55; color: #C9D0DC; letter-spacing: -0.4px; }
+  .body em { font-style: normal; color: var(--text); font-weight: 600; }
+  .tags { margin-top: 44px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .tag { font-size: 26px; color: var(--sub); border: 1px solid var(--border); background: var(--card); border-radius: 12px; padding: 10px 20px; }
+  .fade { transition: opacity .35s ease; }
+  .hide { opacity: 0; }
+
+  .note { position: absolute; left: 720px; bottom: 44px; width: 1120px; font-size: 22px; line-height: 1.5; color: var(--sub); }
+
+  /* 처음·끝 화면 */
+  .full { position: absolute; inset: 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: opacity .6s ease; }
+  .full.off { opacity: 0; pointer-events: none; }
+  .full img.logo { width: 180px; height: 180px; }
+  .full h1 { margin: 36px 0 0; font-size: 132px; font-weight: 800; letter-spacing: -4px; }
+  .full h2 { margin: 18px 0 0; font-size: 44px; font-weight: 500; color: #C9D0DC; letter-spacing: -0.6px; }
+  .full p { margin: 30px 0 0; font-size: 28px; color: var(--sub); }
+  .end { flex-direction: row; gap: 120px; }
+  .end .col { text-align: left; }
+  .end h3 { margin: 0; font-size: 60px; font-weight: 800; letter-spacing: -1.5px; }
+  .end .url { margin-top: 26px; font-size: 40px; font-weight: 600; color: var(--accent); }
+  .end ul { margin: 34px 0 0; padding: 0; list-style: none; font-size: 30px; line-height: 1.9; color: #C9D0DC; }
+  .end li::before { content: '·'; color: var(--accent); margin-right: 14px; font-weight: 800; }
+  .end .warn { margin-top: 34px; font-size: 26px; line-height: 1.55; color: var(--sub); max-width: 900px; }
+  .end img.qr { width: 340px; height: 340px; border-radius: 20px; background: #fff; padding: 14px; }
+</style>
+</head>
+<body>
+  <div class="top"><img src="/demo/logo.svg" alt=""><b>Tendra</b><span>Sang's Tendra 시연</span></div>
+  <div class="count" id="count"></div>
+
+  <div class="phone"><iframe id="app" src="/"></iframe></div>
+
+  <div class="panel fade" id="panel">
+    <div class="step" id="step"></div>
+    <div class="title" id="title"></div>
+    <div class="body" id="body"></div>
+    <div class="tags" id="tags"></div>
+  </div>
+
+  <div class="note" id="note">※ 이 영상은 웹 미리보기 화면과 가상 센서(simulate 모드)로 녹화했습니다. 실제 Raspberry Pi·센서·서보 연결과 폰 설치 실행은 아직 시험하지 못했습니다.</div>
+
+  <div class="full" id="intro">
+    <img class="logo" src="/demo/logo.svg" alt="">
+    <h1>Tendra</h1>
+    <h2>근전도로 움직이는 손목 보조 앱</h2>
+    <p>Sang's Tendra · 대학 플랫폼 수업 프로젝트 · 시연 영상</p>
+  </div>
+
+  <div class="full end off" id="outro">
+    <div class="col">
+      <h3>소스코드와 문서</h3>
+      <div class="url">github.com/sangtae03/tendra</div>
+      <ul>
+        <li>React Native(Expo) 앱 + Python(FastAPI·SQLite) 서버</li>
+        <li>실행·하드웨어 연결 안내서, 통신 사양, 3D 기기 제작법</li>
+        <li>AI 활용 프롬프트 기록</li>
+      </ul>
+      <div class="warn">아직 못 한 것: 실제 Raspberry Pi·센서·서보 연결 시험, 폰에 APK를 설치해 실행하는 시험. 의료 효과가 검증된 제품이 아닙니다.</div>
+    </div>
+    <img class="qr" src="/demo/qr.png" alt="">
+  </div>
+
+<script>
+  window.setIntro = (on) => document.getElementById('intro').classList.toggle('off', !on);
+  window.setOutro = (on) => document.getElementById('outro').classList.toggle('off', !on);
+  window.setScene = (s) => {
+    const p = document.getElementById('panel');
+    p.classList.add('hide');
+    setTimeout(() => {
+      document.getElementById('step').textContent = s.step;
+      document.getElementById('title').textContent = s.title;
+      document.getElementById('body').innerHTML = s.body;
+      document.getElementById('tags').innerHTML = (s.tags || []).map((t) => '<span class="tag">' + t + '</span>').join('');
+      document.getElementById('count').textContent = s.count || '';
+      p.classList.remove('hide');
+    }, 380);
+  };
+</script>
+</body>
+</html>

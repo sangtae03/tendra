@@ -7,6 +7,7 @@ import {
   isTap,
   MAX_ANGLE,
   motionFraction,
+  MOVE_BLEND_LEVELS,
   moveBlend,
   moveIndexToAngle,
   MOVE_FRAMES,
@@ -214,11 +215,13 @@ describe('사진 사이 겹치기', () => {
     expect(moveBlend(99)).toEqual({ a: MOVE_FRAMES - 1, b: MOVE_FRAMES - 1, w: 0 });
   });
 
-  test('움직임: 겹침이 나타내는 각도가 실제 각도와 0.6° 안에서 맞고 줄지 않는다', () => {
+  test('움직임: 사진이 나타내는 각도가 실제 각도와 사진 간격의 절반(겹치면 1/8) 안에서 맞고 줄지 않는다', () => {
     let prev = -1;
+    const step = MAX_ANGLE / (MOVE_FRAMES - 1);
+    const tol = step / (2 * MOVE_BLEND_LEVELS) + 1e-9;
     for (let a = 0; a <= MAX_ANGLE; a += 0.25) {
       const got = blendAngle(moveBlend(a));
-      expect(Math.abs(got - a)).toBeLessThanOrEqual(0.6);
+      expect(Math.abs(got - a)).toBeLessThanOrEqual(tol);
       expect(got).toBeGreaterThanOrEqual(prev - 1e-9);
       prev = got;
     }

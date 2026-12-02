@@ -17,7 +17,11 @@ export const TURN_STEP_DEG = 360 / TURN_FRAMES;
  */
 export const BLEND_MAX_STEP_DEG = 10;
 export const TURN_BLEND_LEVELS = TURN_STEP_DEG <= BLEND_MAX_STEP_DEG ? 4 : 1;
-export const MOVE_BLEND_LEVELS = 4;
+/**
+ * 움직임 사진은 칸마다 보는 각도가 조금씩 달라서(docs/3D_기기_그림_만드는_법.md의 6번) 겹치면 손이 두 개로 보인다.
+ * 같은 시점으로 다시 뽑은 뒤에 4로 올린다.
+ */
+export const MOVE_BLEND_LEVELS = 1;
 /** 손가락을 1px 끌 때 돌아가는 각도(도). 화면 폭 하나를 끌면 대략 한 바퀴의 3분의 1이다. */
 export const DEG_PER_PX = 0.9;
 /** 이 거리보다 적게 움직이고 뗐으면 끌기가 아니라 '누름'으로 본다(px). */

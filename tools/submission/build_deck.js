@@ -362,14 +362,12 @@ pres.addSection({ title: '데이터·통신' });
 // ══ 11. 시연 영상 ══════════════════════════════════════════════════════
 pres.addSection({ title: '시연·검증' });
 {
-  const s = content('시연 영상 (2분 12초)', '시연·검증',
+  const s = content('시연 영상 (2분 16초)', '시연·검증',
     '영상은 웹으로 띄운 앱과 가상 센서 모드의 Python 서버로 녹화했습니다. 홈 화면, 3D 기기, 보정, 훈련, 기록, 서버 연결, 연결 끊김과 자동 재연결 순서입니다. 실제 라즈베리 파이와 센서, 서보를 연결한 영상은 아닙니다.');
-  s.addMedia({ type: 'video', path: R('demo_ppt.mp4'), cover: 'data:image/png;base64,' + fs.readFileSync(R('poster_frame.png')).toString('base64'), x: MX, y: 1.5, w: 8.2, h: 8.2 * 9 / 16, objectName: '시연 영상' });
-  const steps = ['홈 화면과 데모 모드', '3D 기기: 누르기, 끌기', 'EMG 보정', '훈련: 활성도와 모터', '기록: 주간, 일별', 'Raspberry Pi 서버 연결', '연결 끊김, 자동 재연결', '소스코드와 정리'];
+  s.addMedia({ type: 'video', path: R('demo_ppt.mp4'), cover: 'data:image/png;base64,' + fs.readFileSync(R('poster_frame.png')).toString('base64'), x: MX, y: 1.6, w: 8.4, h: 8.4 * 9 / 16, objectName: '시연 영상' });
+  const steps = ['홈 화면과 데모 모드', '3D 기기: 누르기, 끌기', 'EMG 보정', '훈련: 활성도와 모터', '기록: 주간, 일별', 'Python 서버 연결', '연결 끊김, 자동 재연결', '소스코드와 정리'];
   T(s, '영상 순서', { x: 9.1, y: 1.5, w: 3.6, h: 0.4, fontSize: 18, bold: true, color: C.accent1 });
   bullets(s, steps, 9.1, 2.0, 3.65, 3.7, { size: 14, gap: 6 });
-  card(s, MX, 6.35, W - 2 * MX, 0.55, '카드 안내');
-  T(s, '웹 미리보기 화면과 가상 센서(simulate)로 녹화한 영상입니다. 실제 하드웨어와 폰 설치 실행은 아직 시험하지 못했습니다.', { x: MX + 0.25, y: 6.35, w: W - 2 * MX - 0.5, h: 0.55, fontSize: 13, color: C.accent6, valign: 'middle' });
 }
 
 // ══ 12. 검증 ═══════════════════════════════════════════════════════════

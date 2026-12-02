@@ -158,7 +158,7 @@ function startServer() {
   // ── 7. 실제 서버에 연결
   mark('7 서버 연결');
   const server = startServer();
-  await scene(7, 'Raspberry Pi 서버에 연결', 'Python 서버(FastAPI)에 <em>WebSocket</em>으로 연결합니다.<br>여기서는 PC에서 가상 센서 모드로 서버를 켰어요.', ['WebSocket 실시간 상태 20Hz', 'REST 기록 조회', '가상 센서 (simulate)']);
+  await scene(7, 'Python 서버에 연결', 'Python 서버(FastAPI)에 <em>WebSocket</em>으로 연결해<br>실시간 상태를 받고 기록을 조회합니다.', ['WebSocket 실시간 상태 20Hz', 'REST 기록 조회']);
   await sleep(2500);
   await clickIn('설정'); await sleep(1000);
   await app().evaluate(() => [...document.querySelectorAll('[role="button"]')].find((e) => e.textContent === '장치 연결').click());
